@@ -1,0 +1,44 @@
+﻿method,parameter,value,unit,description,manuscript_location
+All methods,available_vessels,m from instance_catalog.csv,vessels,Maximum available fleet; activation is optimized,Section 5.1
+All methods,task_groups,f from instance_catalog.csv,groups,Prescribed number of nonempty groups; target membership is adjustable,Sections 3.3 and 5.3.1
+All methods,comparison_runs,5,runs per instance-method pair,Independent runs reported in the manuscript,Table 8 notes
+PSO and GA,encoding_dimension,d=2*n+2*f,random keys,"Membership, target visiting order, vessel assignment and group visiting order",Appendix B
+Proposed,clustering,K-means,,Initial target partition,Section 4.2
+Proposed,search_layers,3,,"Task-group membership, intra-group UAV order and group-level vessel routes",Section 4.5
+Proposed,group_DP_threshold,f <= 16,groups,Within the allocated DP stage budget; reconstructed plans are validated,Section 4.2
+Proposed,final_search_budget_share,0.1,fraction,rho,Table B.1
+Proposed,final_search_allocation,"min(90,rho*B)",s,B is the total run budget,Table B.2
+Proposed,layer_weight_initial_value,1,,Initial weight of each search layer,Section 4.6.2
+Proposed,layer_selection_probability,0.20+0.40*omega_l/sum(omega),probability,Applied to the three enabled layers,Section 4.6.2
+Proposed,layer_weight_update_interval,60,iterations,Reward and time counters reset after a segment,Section 4.6.2
+Proposed,layer_weight_update,0.7*omega_l+0.3*r_l/mean(r),,For positive mean reward rate; retain weights if all rates are zero,Section 4.6.2
+Proposed,layer_reward,"1+min(20,1000*(F_old-F_new)/F_old)",,Reward for improving the best feasible cost,Section 4.6.2
+Proposed,reward_time_floor,0.05,s,Minimum time denominator when computing a layer reward rate,Section 4.6.2
+Proposed,acceptance_temperature,"max(1,0.002*F_current*0.01^u)",CNY,u is the elapsed fraction of the main search interval,Section 4.6.2
+Proposed,time_penalty_coefficients,80000,CNY/h,lambda_d=lambda_v for partial-insertion scoring,Section 4.5.1
+Proposed,insertion_distance_multiplier,0.05,,Multiplies UAV unit-distance cost and mean target-to-group distance,Section 4.5.1
+Proposed,insertion_tour_multiplier,0.01,,Multiplies UAV unit-distance cost and total closed-tour length,Section 4.5.1
+Baseline ALNS,weight_update_segment,10,iterations,Neighborhood-layer weight update interval,Table B.1
+Baseline ALNS,old_weight_retention,0.6,fraction,Retained contribution of preceding weights,Table B.1
+Baseline ALNS,cooling_factor,0.99,per iteration,Geometric temperature reduction,Table B.1
+Baseline ALNS,rewards,12;6;1,,"New best, current improvement and other accepted solution",Section 5.3.1
+Baseline ALNS,initial_temperature,"-0.01*max(abs(F0),1)/ln(0.5)",CNY,F0 is the initial feasible cost,Table B.2
+VNS,candidates_per_neighborhood,8,candidates,Trials per neighborhood,Table B.1
+VNS,maximum_shaking_strength,2,moves,Strength cycles between one and the maximum,Table B.1
+PSO,particles,60,particles,Swarm size,Table B.1
+PSO,initial_inertia,0.82,,Linear decrease across the search budget,Table B.2
+PSO,final_inertia,0.5,,Final inertia weight,Table B.1
+PSO,cognitive_coefficient,1.55,,c1=c,Table B.1
+PSO,social_coefficient,1.55,,c2=c,Table B.1
+PSO,velocity_bound,0.3,,Velocities bounded by +/- 0.30,Table B.2
+GA,population,75,individuals,Population size,Table B.1
+GA,tournament_size,3,individuals,Tournament selection,Table B.2
+GA,elite_individuals,2,individuals,Unchanged elite individuals retained,Table B.2
+GA,uniform_crossover_probability,0.75,probability,Probability of applying uniform crossover,Table B.1
+GA,gene_mixing_probability,0.5,probability,Within the uniform crossover operator,Table B.2
+GA,mutation_multiplier,1.0,,mu,Table B.1
+GA,mutation_probability_per_gene,mu/d; d=2*n+2*f,probability,Replace the mutated key with a uniform random key,Tables B.1 and B.2
+SA,initial_uphill_cost_fraction,0.015,fraction,phi=0.015 corresponds to a 1.5% cost increase,Table B.1
+SA,initial_temperature,"max(1,-phi*F0/ln(0.5))",CNY,F0 is the initial feasible cost,Table B.2
+SA,final_initial_temperature_ratio,0.0001,ratio,Geometric cooling; 0.0001 equals 0.01%,Table B.1
+SA,temperature_floor,0.01,CNY,Lower temperature bound,Table B.2

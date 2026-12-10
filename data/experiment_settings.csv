@@ -1,0 +1,5 @@
+﻿experiment,scope,time_budget_s,budget_clock,runs,location
+Metaheuristic comparison,10-20 targets,300,wall,5,Section 5.3.1 and Table 8
+Metaheuristic comparison,25-36 targets,600,wall,5,Section 5.3.1 and Table 8
+Metaheuristic comparison,40-50 targets,900,wall,5,Section 5.3.1 and Table 8
+Parameter calibration,18 targets;3 available vessels;6 groups;R=1 h;T=20 h,180,wall,5,Appendix B

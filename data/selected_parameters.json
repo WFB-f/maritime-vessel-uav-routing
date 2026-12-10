@@ -1,0 +1,29 @@
+{
+  "Proposed_v5": {
+    "polish_share": 0.1
+  },
+  "Baseline_ALNS": {
+    "segment_len": 10,
+    "alns_weight_retention": 0.6,
+    "alns_cooling": 0.99
+  },
+  "VNS": {
+    "vns_trials_per_neighborhood": 8,
+    "vns_shake_max": 2
+  },
+  "PSO": {
+    "pso_particles": 60,
+    "pso_w_start": 0.82,
+    "pso_w_end": 0.5,
+    "pso_acceleration": 1.55
+  },
+  "GA": {
+    "ga_population": 75,
+    "ga_crossover_probability": 0.75,
+    "ga_mutation_multiplier": 1.0
+  },
+  "SA": {
+    "sa_uphill_fraction": 0.015,
+    "sa_final_ratio": 0.0001
+  }
+}
